@@ -2,6 +2,7 @@
 import "@fontsource-variable/inter";
 import "../styles/global.css";
 import Intro from "../components/Intro.astro";
+import Profiles from "../components/Profiles.astro";
 
 interface Props {
   title: string;
@@ -27,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <div class="page">
       <Intro />
       <main><slot /></main>
+      <Profiles />
     </div>
   </body>
 </html>
