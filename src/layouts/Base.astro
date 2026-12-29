@@ -1,0 +1,63 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import Intro from "../components/Intro.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fdfbf2" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/sedov-icon.svg" />
+  </head>
+  <body>
+    <div class="page">
+      <Intro />
+      <main><slot /></main>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    display: grid;
+    gap: 50px var(--gap);
+    padding: var(--margin);
+  }
+
+  /* Equal columns that start at the right, as Chinese columns do. The intro
+     takes the first one and the work continues leftward. */
+  @media (min-width: 40rem) {
+    .page {
+      direction: rtl;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .page > :global(*) {
+      direction: ltr;
+    }
+
+    main {
+      grid-column: 2 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .page {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

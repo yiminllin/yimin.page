@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+deploy_dir="${YIMIN_DEPLOY_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/yimin-page}"
+mkdir -p "$deploy_dir/releases"
+deploy_dir=$(realpath "$deploy_dir")
+
+# A timer run and a manual run must not deploy at the same time.
+exec 9>"$deploy_dir/deploy.lock"
+flock -n 9 || exit 0
+
+cd -- "$(dirname -- "$0")/.."
+source_ref=refs/heads/main
+build_ref=refs/yimin-page/deploy
+
+# Fetch into a private ref without changing the checked-out branch or files.
+git fetch --quiet --no-tags origin "+$source_ref:$build_ref"
+commit=$(git rev-parse --verify "$build_ref^{commit}")
+release="releases/$commit"
+current="$deploy_dir/current"
+if [[ $(readlink "$current" || true) == "$release" ]]; then
+  exit 0
+fi
+
+# Build only committed files. Reuse a release if it was built earlier.
+stage=$(mktemp -d "$deploy_dir/.deploy.XXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+if [[ ! -d "$deploy_dir/$release" ]]; then
+  mkdir "$stage/source"
+  git archive "$commit" | tar -xf - -C "$stage/source"
+  (
+    cd "$stage/source"
+    export ASTRO_TELEMETRY_DISABLED=1
+    fnm exec --using=.node-version bash -c 'npm ci --no-audit --no-fund && npm run build'
+  )
+  if [[ ! -s "$stage/source/dist/index.html" ]]; then
+    echo "Build did not produce dist/index.html" >&2
+    exit 1
+  fi
+  mv -T "$stage/source/dist" "$deploy_dir/$release"
+fi
+
+# A new push during the build should wait for its own release.
+remote_head=$(git ls-remote --exit-code origin "$source_ref")
+read -r remote_commit _ <<< "$remote_head"
+[[ $remote_commit == "$commit" ]] || exit 0
+# Replace the symlink in one step so Nginx always has a release to serve.
+ln -s "$release" "$stage/current"
+mv -Tf "$stage/current" "$current"
+printf 'Deployed %s\n' "$commit"

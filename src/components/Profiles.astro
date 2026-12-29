@@ -1,0 +1,46 @@
+---
+import Arxiv from "../assets/icons/arxiv.svg";
+import Email from "../assets/icons/email.svg";
+import GitHub from "../assets/icons/github.svg";
+import Scholar from "../assets/icons/googlescholar.svg";
+import Orcid from "../assets/icons/orcid.svg";
+
+const profiles = [
+  { label: "GitHub", href: "https://github.com/yiminllin", Icon: GitHub },
+  {
+    label: "Google Scholar",
+    href: "https://scholar.google.com/citations?user=yCrSttgAAAAJ&hl=en",
+    Icon: Scholar,
+  },
+  { label: "arXiv", href: "https://arxiv.org/a/lin_y_7.html", Icon: Arxiv },
+  { label: "ORCID", href: "https://orcid.org/0000-0001-6106-046X", Icon: Orcid },
+  { label: "Email", href: "mailto:yiminlllin@gmail.com", Icon: Email },
+];
+---
+
+<nav aria-label="Profiles">
+  {
+    profiles.map(({ label, href, Icon }) => (
+      <a href={href} title={label} aria-label={label}>
+        <Icon width="20" height="20" fill="currentColor" aria-hidden="true" />
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-inline: -10px; /* Align the outer icons, not their touch areas. */
+    color: var(--muted);
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+  }
+</style>

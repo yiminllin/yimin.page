@@ -1,0 +1,7 @@
+[Unit]
+Description=Build and deploy yimin.page from main
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/share/fnm:/usr/local/bin:/usr/bin
+ExecStart=%h/yimin.page/scripts/deploy

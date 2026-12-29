@@ -1,0 +1,130 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import astroJet from "../assets/simulations/astro-jet.png";
+import daruTenaud from "../assets/simulations/daru-tenaud.png";
+
+const p2deUrl = "https://github.com/yiminllin/P2DE.jl";
+
+const simulations = [
+  {
+    title: "Astrophysical jet",
+    alt: "A narrow jet with a curved bow shock around its head",
+    image: astroJet,
+    paperUrl: "https://arxiv.org/pdf/2306.12663v2#page=22", // Figure A.8(b)
+  },
+  {
+    title: "Daru–Tenaud shock tube",
+    alt: "A reflected shock interacting with rolling vortices near the tube wall",
+    image: daruTenaud,
+    paperUrl: "https://arxiv.org/pdf/2201.11816v2#page=27", // Figure 12, finest grid
+  },
+];
+---
+
+<Base
+  title="Yimin Lin"
+  description="Yimin Lin works on computational mathematics, numerical algorithms for simulating physical systems, and performant code."
+>
+  <section id="simulations" aria-labelledby="simulations-title" tabindex="-1">
+    <h2 id="simulations-title">Simulations</h2>
+    <ul class="gallery">
+      {simulations.map(({ title, alt, image, paperUrl }) => (
+        <li>
+          <a href={paperUrl}>
+            <Image
+              src={image}
+              alt={alt}
+              widths={[360, 720, 900]}
+              sizes="(min-width: 64rem) 38vw, (min-width: 40rem) 33vw, (min-width: 36rem) 50vw, 100vw"
+            />
+            {title}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="figure-credit">Generated with <a href={p2deUrl}>P2DE.jl</a></p>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title" tabindex="-1">
+    <h2 id="projects-title">Projects</h2>
+    <ul>
+      <li>
+        <a href={p2deUrl}>P2DE.jl</a>
+        <span class="project-description">Discontinuous Galerkin solver in Julia</span>
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  section {
+    scroll-margin-top: var(--margin);
+  }
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .gallery {
+    display: grid;
+    gap: 2rem var(--gap);
+    direction: rtl;
+  }
+
+  .gallery li {
+    direction: ltr;
+  }
+
+  .gallery a,
+  #projects li a {
+    display: block;
+  }
+
+  .gallery a:focus-visible,
+  #projects li a:focus-visible {
+    border-radius: 4px;
+    outline-color: var(--ink);
+  }
+
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 12px;
+    border-radius: 4px;
+  }
+
+  .project-description {
+    display: block;
+    color: var(--muted);
+  }
+
+  .figure-credit {
+    margin-top: 2rem;
+    color: var(--muted);
+  }
+
+  .figure-credit a {
+    color: var(--link);
+  }
+
+  .figure-credit a:hover {
+    color: var(--ink);
+  }
+
+  #projects {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #dddac4;
+  }
+
+  @media (min-width: 36rem) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

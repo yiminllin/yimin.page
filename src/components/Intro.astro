@@ -1,0 +1,55 @@
+---
+import Profiles from "./Profiles.astro";
+---
+
+<header>
+  <h1><a href="/">Yimin Lin <span lang="zh-Hans">林奕旻</span></a></h1>
+  <Profiles />
+  <nav class="sections" aria-label="Page sections">
+    <a href="#simulations">Simulations</a>
+    <a href="#projects">Projects</a>
+  </nav>
+  <p>
+    I enjoy computational mathematics. I like to think about robust and
+    efficient numerical algorithms for simulating physical systems. I also enjoy
+    writing performant code.
+  </p>
+</header>
+
+<style>
+  h1 {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    font-size: var(--large);
+    line-height: 1.2;
+  }
+
+  h1 span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.625em;
+  }
+
+  .sections {
+    display: grid;
+    justify-items: start;
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .sections a:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .sections a:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  p {
+    margin-top: 1rem;
+    max-width: 24rem;
+    text-wrap: pretty;
+  }
+</style>
